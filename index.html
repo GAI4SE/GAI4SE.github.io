@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generative AI for Software Engineering | GAI4SE</title>
+    <meta
+      name="description"
+      content="Course homepage for Generative AI for Software Engineering (GAI4SE)."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f7f3;
+        --ink: #1f2a30;
+        --muted: #4c5960;
+        --brand: #0b7a75;
+        --brand-dark: #0a4f56;
+        --accent: #ef8354;
+        --surface: #ffffff;
+        --border: #d9e2e1;
+        --shadow: 0 18px 45px rgba(12, 37, 43, 0.09);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at 88% 8%, #d8ece6 0%, transparent 34%),
+          radial-gradient(circle at 8% 90%, #ffe3d7 0%, transparent 36%), var(--bg);
+        color: var(--ink);
+        font-family: "Space Grotesk", "Segoe UI", sans-serif;
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--brand-dark);
+      }
+
+      .page {
+        width: min(1100px, 92vw);
+        margin: 0 auto;
+        padding-bottom: 4rem;
+      }
+
+      .hero {
+        margin-top: 1.2rem;
+        border: 1px solid var(--border);
+        background: linear-gradient(125deg, #fbfffe 0%, #f6fbfa 57%, #fffaf7 100%);
+        border-radius: 26px;
+        box-shadow: var(--shadow);
+        padding: clamp(1.25rem, 4vw, 3rem);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ncsu-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.45rem 0.6rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(2px);
+        z-index: 2;
+      }
+
+      .ncsu-badge img {
+        width: min(170px, 30vw);
+        height: auto;
+        display: block;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        right: -120px;
+        top: -120px;
+        border-radius: 50%;
+        background: rgba(11, 122, 117, 0.1);
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-weight: 700;
+        color: var(--brand-dark);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 0.84rem;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 2px;
+        background: var(--accent);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin-top: 0;
+        font-family: "Fraunces", Georgia, serif;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5.2vw, 3.35rem);
+        line-height: 1.08;
+        margin-bottom: 0.65rem;
+      }
+
+      .lede {
+        max-width: 70ch;
+        color: var(--muted);
+        margin-bottom: 1.4rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.75rem;
+      }
+
+      .pill {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.55rem 0.95rem;
+        background: #fff;
+        font-size: 0.94rem;
+        white-space: nowrap;
+      }
+
+      .toc {
+        margin-top: 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+
+      .toc a {
+        text-decoration: none;
+        border: 1px solid var(--border);
+        padding: 0.55rem 0.8rem;
+        border-radius: 10px;
+        background: var(--surface);
+        font-size: 0.9rem;
+      }
+
+      .toc a:hover {
+        background: #edf7f6;
+      }
+
+      main {
+        margin-top: 1.4rem;
+        display: grid;
+        gap: 1rem;
+      }
+
+      section {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: clamp(1rem, 3vw, 1.8rem);
+      }
+
+      .section-title {
+        font-size: clamp(1.35rem, 2.3vw, 2rem);
+        margin-bottom: 0.35rem;
+      }
+
+      .subtle {
+        color: var(--muted);
+        margin-top: 0;
+      }
+
+      .meta-grid,
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 0.95rem;
+      }
+
+      .meta-card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 0.8rem 0.95rem;
+        background: #fafdfd;
+      }
+
+      .label {
+        display: block;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #5d6a6f;
+        font-weight: 700;
+      }
+
+      .value {
+        font-size: 1rem;
+        margin-top: 0.35rem;
+      }
+
+      .link-list {
+        padding-left: 1.1rem;
+        margin-top: 0.4rem;
+      }
+
+      .link-list li {
+        margin: 0.38rem 0;
+      }
+
+      details {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fbfdfd;
+        padding: 0.75rem 0.85rem;
+      }
+
+      details + details {
+        margin-top: 0.6rem;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--brand-dark);
+      }
+
+      .schedule-note {
+        margin-top: 0.8rem;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .quote {
+        border-left: 4px solid var(--accent);
+        padding-left: 0.8rem;
+        margin: 0.75rem 0 0;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 1.2rem;
+        text-align: center;
+        color: #5f6d72;
+        font-size: 0.95rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: rise 520ms ease forwards;
+      }
+
+      .reveal:nth-child(2) {
+        animation-delay: 90ms;
+      }
+
+      .reveal:nth-child(3) {
+        animation-delay: 160ms;
+      }
+
+      .reveal:nth-child(4) {
+        animation-delay: 240ms;
+      }
+
+      .reveal:nth-child(5) {
+        animation-delay: 300ms;
+      }
+
+      .reveal:nth-child(6) {
+        animation-delay: 380ms;
+      }
+
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 700px) {
+        .ncsu-badge {
+          position: static;
+          margin-bottom: 0.85rem;
+          width: fit-content;
+        }
+
+        .ncsu-badge img {
+          width: min(150px, 44vw);
+        }
+
+        .pill {
+          white-space: normal;
+        }
+
+        .toc {
+          gap: 0.45rem;
+        }
+
+        .toc a {
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero reveal">
+        <a
+          class="ncsu-badge"
+          href="https://www.ncsu.edu/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="NC State University"
+        >
+          <img
+            src="imgs/ncstate-brick-2x2-red.png"
+            alt="NC State University logo"
+          />
+        </a>
+        <p class="eyebrow">Course Homepage</p>
+        <h1>Generative AI for Software Engineering</h1>
+        <p class="lede">
+          Welcome to GAI4SE. This page mirrors the course README structure and gives
+          a cleaner, faster way to navigate core course information.
+        </p>
+        <div class="hero-grid">
+          <span class="pill">Instructor: Dr. Bowen Xu</span>
+          <span class="pill">Schedule: Tue / Thu, 03:00 PM - 04:15 PM</span>
+          <span class="pill">Location: 02321 Fitts-Woolard Hall</span>
+        </div>
+        <nav class="toc" aria-label="Section navigation">
+          <a href="#basic-info">Basic Info</a>
+          <a href="#resources">Resources</a>
+          <a href="#course-outline">Course Outline</a>
+          <a href="#group-project">Group Project</a>
+          <a href="#kaggle-competition">Kaggle Competition</a>
+          <a href="#extra-resources">Extra Resources</a>
+          <a href="#contact-information">Contact Information</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="basic-info" class="reveal">
+          <h2 class="section-title">Basic Info</h2>
+          <p class="subtle">Core logistics for the course.</p>
+          <div class="meta-grid">
+            <article class="meta-card">
+              <span class="label">Instructor</span>
+              <p class="value">
+                <a href="https://www.bowenxu.me/" target="_blank" rel="noreferrer"
+                  >Dr. Bowen Xu</a
+                ><br />
+                <a href="mailto:bxu22@ncsu.edu">bxu22@ncsu.edu</a> | Office: EBII
+                3228
+              </p>
+            </article>
+            <article class="meta-card">
+              <span class="label">Grader</span>
+              <p class="value">
+                Weiyuan Ding<br />
+                <a href="mailto:wding8@ncsu.edu">wding8@ncsu.edu</a>
+              </p>
+            </article>
+            <article class="meta-card">
+              <span class="label">Schedule</span>
+              <p class="value">Tuesdays and Thursdays, 03:00 PM - 04:15 PM</p>
+            </article>
+            <article class="meta-card">
+              <span class="label">Location</span>
+              <p class="value">02321 Fitts-Woolard Hall</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="resources" class="reveal">
+          <h2 class="section-title">Resources</h2>
+          <p class="subtle">Primary links and course forms.</p>
+          <div class="two-col">
+            <div>
+              <ul class="link-list">
+                <li>
+                  <a
+                    href="https://docs.google.com/document/d/1A4YRg6ZUrpMMMdUqbvdmT-2O-L_vSyKN/edit?usp=sharing&ouid=100772203897969013988&rtpof=true&sd=true"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Syllabus</a
+                  >
+                </li>
+                <li>
+                  <a href="https://github.com/gai4se/LLM4SE" target="_blank" rel="noreferrer"
+                    >Paper List</a
+                  >
+                </li>
+                <li>
+                  <a href="https://discord.gg/t3UByBsR" target="_blank" rel="noreferrer"
+                    >Communication: Discord</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.gradescope.com/courses/1121256"
+                    target="_blank"
+                    rel="noreferrer"
+                    >GradeScope</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Forms</h3>
+              <ul class="link-list">
+                <li>
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSfgFoWII62Rnkonfj6RsQdhO14pWSKbnA3mJZOa3_eZGY9hjg/viewform?usp=sharing&ouid=100772203897969013988"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Team Formation</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSfTuguGFfNn-zJxvgdT7dnNRg_x_trdauY6SpLli7-d5_xGtA/viewform?usp=sharing&ouid=100772203897969013988"
+                    target="_blank"
+                    rel="noreferrer"
+                    >AI Concepts in SE</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSf7JZJtQ9ghhWh4cD0oBMh-C1NPCqvDYb2mcFqlKAfBH4UlQw/viewform?usp=sharing&ouid=100772203897969013988"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Feedback</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLScGrwoklwr19ScOfc3468VvxMocLqpcTfI7NL7z8HOUxIkgag/viewform?usp=sharing&ouid=100772203897969013988"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Peer evaluation</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSeg1mYWyaEJXEG1VfGPEFEKmXHtPkXcKJMEc7emkZEoESFdwQ/viewform?usp=sharing&ouid=100772203897969013988"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Group Project Topic</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="course-outline" class="reveal">
+          <h2 class="section-title">
+            Course Outline (Tentative, may be updated based on students' feedback
+            and guest instructors' availability)
+          </h2>
+          <p class="subtle">
+            Please check the syllabus for the complete week-by-week timeline and
+            latest updates.
+          </p>
+
+          <details open>
+            <summary>Early Semester</summary>
+            <ul class="link-list">
+              <li>Course intro, SE foundations, and AI basics.</li>
+              <li>Research ideation activity and code embedding module.</li>
+              <li>Team formation and first take-home assignment deadlines.</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>Mid Semester</summary>
+            <ul class="link-list">
+              <li>Guest lectures on security, red teaming, and reliability.</li>
+              <li>Recent trends sessions and project proposal presentations.</li>
+              <li>Mid-term exam and competition release.</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>Late Semester</summary>
+            <ul class="link-list">
+              <li>Causal inference, industry talks, and project workdays.</li>
+              <li>Final Kaggle result + analysis report submission.</li>
+              <li>Group artifact submission and peer review.</li>
+            </ul>
+          </details>
+
+          <p class="schedule-note">
+            Full source schedule:
+            <a
+              href="https://github.com/gai4se/GAI4SE-Course/blob/2025fall/README.md#course-outline-tentative-may-be-updated-based-on-students-feedback-and-guest-instructors-availability"
+              target="_blank"
+              rel="noreferrer"
+              >GAI4SE-Course README</a
+            >
+          </p>
+        </section>
+
+        <section id="group-project" class="reveal">
+          <h2 class="section-title">Group Project</h2>
+          <div class="two-col">
+            <div>
+              <h3>Proposal Presentation</h3>
+              <ul class="link-list">
+                <li>
+                  <a
+                    href="https://docs.google.com/document/d/1AQoByvFft_5XwP9uwaDARq3AbuvZdg0vcP9UxsrrZm4/edit?usp=sharing"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Instructions</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://docs.google.com/presentation/d/14L7oQrhPpln_PINyVf4EW1z5WQhELCi-5KpkxoZyLco/edit?usp=sharing"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Slide Template for Proposal Presentation</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Final Presentation</h3>
+              <ul class="link-list">
+                <li>
+                  <a
+                    href="https://docs.google.com/presentation/d/1Vj2j2jxSxESm8QgmkFrwUZ1yG4sGNGex_miQeExcd_w/edit?usp=sharing"
+                    target="_blank"
+                    rel="noreferrer"
+                    >Slide Template for Final Presentation</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="kaggle-competition" class="reveal">
+          <h2 class="section-title">Kaggle Competition: Code Backdoor Detection</h2>
+          <ul class="link-list">
+            <li>
+              <a
+                href="https://www.kaggle.com/competitions/backdoor-detection-in-code-snippets"
+                target="_blank"
+                rel="noreferrer"
+                >Competition Page</a
+              >
+            </li>
+          </ul>
+
+          <h3>What is a good presentation?</h3>
+          <p class="quote">
+            Highlight key takeaways, explain why the paper matters, discuss the data
+            characteristics, include technical depth, and present empirical results
+            with context. Bonus: suggest future work.
+          </p>
+        </section>
+
+        <section id="extra-resources" class="reveal">
+          <h2 class="section-title">Extra Resources</h2>
+          <ul class="link-list">
+            <li>
+              <a href="http://nlp.seas.harvard.edu/annotated-transformer" target="_blank" rel="noreferrer"
+                >Explain Transformer Structure with Code</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.deeplearning.ai/short-courses/finetuning-large-language-models/"
+                target="_blank"
+                rel="noreferrer"
+                >Finetuning Large Language Models (1hr)</a
+              >
+            </li>
+            <li>
+              <a href="https://cseweb.ucsd.edu//~wgg/CSE210/howtoread.html" target="_blank" rel="noreferrer"
+                >How to Read an Engineering Research Paper</a
+              >
+            </li>
+          </ul>
+        </section>
+
+        <section id="contact-information" class="reveal">
+          <h2 class="section-title">Contact Information</h2>
+          <p>
+            Office Hours (appointment required, at least 2 days in advance): Every
+            Tuesday, 2:00 PM - 4:00 PM.
+          </p>
+          <p>
+            For questions or course communication, please send a direct message via
+            Discord.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          Source-aligned sections from
+          <a href="https://github.com/gai4se/GAI4SE-Course" target="_blank" rel="noreferrer"
+            >GAI4SE-Course README</a
+          >.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
