@@ -252,6 +252,67 @@
         color: var(--muted);
       }
 
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 720px;
+        font-size: 0.95rem;
+      }
+
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 0.6rem;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #edf7f6;
+        color: var(--brand-dark);
+      }
+
+      tr.deadline-row td {
+        background: #fff6f1;
+      }
+
+      td.module-cell {
+        vertical-align: middle;
+        background: rgba(239, 131, 84, 0.07);
+        border-left: 3px solid var(--accent);
+      }
+
+      .module-cell p {
+        margin: 0 0 0.4rem;
+      }
+
+      .module-cell-title {
+        font-weight: 700;
+        color: var(--brand-dark);
+      }
+
+      .module-cell-link {
+        font-weight: 600;
+      }
+
+      .new-tag {
+        display: inline-block;
+        margin-left: 0.25rem;
+        padding: 0.05rem 0.45rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        vertical-align: middle;
+      }
+
       .quote {
         border-left: 4px solid var(--accent);
         padding-left: 0.8rem;
@@ -355,6 +416,7 @@
           <a href="#basic-info">Basic Info</a>
           <a href="#resources">Resources</a>
           <a href="#course-outline">Course Outline</a>
+          <a href="#assignments">Assignments</a>
           <a href="#group-project">Group Project</a>
           <a href="#kaggle-competition">Kaggle Competition</a>
           <a href="#extra-resources">Extra Resources</a>
@@ -483,45 +545,260 @@
             and guest instructors' availability)
           </h2>
           <p class="subtle">
-            Please check the syllabus for the complete week-by-week timeline and
-            latest updates.
+            Spring 2027. Each row is one class. Dates will be posted once the
+            semester calendar is final. Topics marked <span class="new-tag">New topic</span>
+            are new this semester.
           </p>
+          <div class="table-wrap" role="region" aria-label="Course outline table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Date</th>
+                  <th>Topic</th>
+                  <th>Materials</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <td>Class 1</td>
+                <td>TBD</td>
+                <td>Course Intro</td>
+                <td>[<a href="https://docs.google.com/presentation/d/e/2PACX-1vReRRTWKjnFBkIQWg1KHwlitYjcqTjwGF7bQGnVjuuEMQsoGP93CGd80TcGtLsG7bsWZQZS4ELgTAUW/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank" rel="noreferrer">Slides</a>]</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>Class 2</td>
+                <td>TBD</td>
+                <td>Data-centric GAI4SE</td>
+                <td>[<a href="https://docs.google.com/presentation/d/e/2PACX-1vT0vIdhlPo2YvXkgxkvNU6S4QDlmcyiw8ZgX8Px31j905oTuOFo4FnZQ3rsn4SZ_H-XYYR8Q8eWZ7rV/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank" rel="noreferrer">Slides</a>]</td>
+                <td>[<a href="https://ieeexplore.ieee.org/document/10298393" target="_blank" rel="noreferrer">The Devil is in the Tails: How Long-Tailed Code Distributions Impact Large Language Models</a>]</td>
+              </tr>
+              <tr>
+                <td>Class 3</td>
+                <td>TBD</td>
+                <td>Group Project Demos</td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr class="deadline-row">
+                <td>Deadline</td>
+                <td>TBD</td>
+                <td>Team Formation</td>
+                <td>NA</td>
+                <td>Submit the [<a href="https://docs.google.com/forms/d/e/1FAIpQLSfgFoWII62Rnkonfj6RsQdhO14pWSKbnA3mJZOa3_eZGY9hjg/viewform?usp=sharing&amp;ouid=100772203897969013988" target="_blank" rel="noreferrer">Team Formation</a>] form (one representative member per team)</td>
+              </tr>
+              <tr>
+                <td>Class 4</td>
+                <td>TBD</td>
+                <td>AI Coding Workflow Challenge (In-class activity)</td>
+                <td>[<a href="https://docs.google.com/presentation/d/e/2PACX-1vTMmwiVPiBz0iI_50DZo3NB4P_TTOkgJw_LFq8IWf5uiOBvSOS5qWLha5ji7439xw/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank" rel="noreferrer">Slides</a>]</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>Class 5</td>
+                <td>TBD</td>
+                <td>Code Representation</td>
+                <td>[<a href="https://docs.google.com/presentation/d/e/2PACX-1vQ2hKrPVOSuQqcsKmWrEdzEdjkPwlW2Jpku2hGI8TA7wORRxmW7nihOoT-TbGnjUr35tzrfS3Z8o4kV/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank" rel="noreferrer">Slides</a>]</td>
+                <td>[<a href="https://www.youtube.com/watch?v=Ub3GoFaUcds" target="_blank" rel="noreferrer">Stanford CME295 Transformers &amp; LLMs</a>]</td>
+              </tr>
+              <tr>
+                <td>Class 6</td>
+                <td>TBD</td>
+                <td>Tokenization and Its Impact on Code Models <span class="new-tag">New topic</span></td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>Class 7</td>
+                <td>TBD</td>
+                <td>Code Decoder <span class="new-tag">New topic</span></td>
+                <td>&mdash;</td>
+                <td>Decoding strategies for code generation: greedy, beam search, sampling, and constrained decoding</td>
+              </tr>
+              <tr>
+                <td>Class 8</td>
+                <td>TBD</td>
+                <td>Guest Lecture</td>
+                <td>[<a href="https://docs.google.com/presentation/d/e/2PACX-1vRQ3zZb-2twmKOgNsQOnnd52PF1Qgos9b9MSL3qaWtdxg_dHJtAli_zaaHV_AWsRg/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank" rel="noreferrer">Slides</a>]</td>
+                <td>Guest speaker: Andre Lustosa (Red Hat) (to be confirmed)</td>
+              </tr>
+              <tr>
+                <td>Class 9</td>
+                <td>TBD</td>
+                <td>Guest Lecture</td>
+                <td>&mdash;</td>
+                <td>Guest speaker: Erkang Zheng (Founder, Ariso + JupiterOne) (to be confirmed)</td>
+              </tr>
+              <tr>
+                <td>Class 10</td>
+                <td>TBD</td>
+                <td>Robustness of AI in Coding</td>
+                <td>[<a href="https://docs.google.com/presentation/d/e/2PACX-1vS0I6e9UCtavn55BE55ZezqivtCuEwJ56efztyyL-NxIVSQW0lJ52R7YNfhkr_V0zKD6kxM9MFtSByn/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank" rel="noreferrer">Slides</a>]</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>Class 11</td>
+                <td>TBD</td>
+                <td>Guest Lecture</td>
+                <td>[<a href="https://docs.google.com/presentation/d/e/2PACX-1vQCHRVeDOGm4svf5Gx078XU02usEwgMH-HxvQdHDdFJp2uXpqjsm5QWKMUJykQ6lA/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank" rel="noreferrer">Slides</a>]</td>
+                <td>Guest speaker: Rameez Malik (to be confirmed)<br />Talk: The Advent of Neurosymbolic AI within Regulatory Affairs</td>
+              </tr>
+              <tr>
+                <td>Class 12</td>
+                <td>TBD</td>
+                <td>Model Quantization</td>
+                <td>[<a href="https://docs.google.com/presentation/d/1fA2zTxKe-4_CpdnOj5Tj-GjOrM1NEgGc/edit?usp=sharing&amp;ouid=100772203897969013988&amp;rtpof=true&amp;sd=true" target="_blank" rel="noreferrer">Slides</a>]</td>
+                <td>Saima Afrin (William &amp; Mary)</td>
+              </tr>
+              <tr>
+                <td>Class 13</td>
+                <td>TBD</td>
+                <td>Group Project Proposal Presentations</td>
+                <td>[<a href="https://docs.google.com/presentation/d/14L7oQrhPpln_PINyVf4EW1z5WQhELCi-5KpkxoZyLco/edit?usp=sharing" target="_blank" rel="noreferrer">Proposal Slide Template</a>]</td>
+                <td>In-class group project proposal presentations</td>
+              </tr>
+              <tr>
+                <td>Class 14</td>
+                <td>TBD</td>
+                <td>Group Project Proposal Presentations</td>
+                <td>[<a href="https://docs.google.com/presentation/d/14L7oQrhPpln_PINyVf4EW1z5WQhELCi-5KpkxoZyLco/edit?usp=sharing" target="_blank" rel="noreferrer">Proposal Slide Template</a>]</td>
+                <td>In-class group project proposal presentations</td>
+              </tr>
+              <tr>
+                <td>Class 15</td>
+                <td>TBD</td>
+                <td>Guest Lecture</td>
+                <td>[<a href="https://drive.google.com/file/d/1TG4wFZP5P5Rq8i4TtKZm5SS1gwFrkeJy/view?usp=sharing/" target="_blank" rel="noreferrer">Lean Intelligence: GitHub Copilot Data Science Efforts</a>]</td>
+                <td>Guest speaker: Rahul Pandita (GitHub) (to be confirmed)<br />Extra reading: [<a href="https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/" target="_blank" rel="noreferrer">Quantifying GitHub Copilot&#x27;s impact on developer productivity and happiness</a>]</td>
+              </tr>
+              <tr>
+                <td>Class 16</td>
+                <td>TBD</td>
+                <td>Vulnerability Detection <span class="new-tag">New topic</span></td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>Class 17</td>
+                <td>TBD</td>
+                <td>Vulnerability Repair <span class="new-tag">New topic</span></td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>Class 18</td>
+                <td>TBD</td>
+                <td>Code Backdoor Attack and Defense</td>
+                <td>[<a href="https://docs.google.com/presentation/d/e/2PACX-1vSbr1JWc2_R70Ko-5hNI7SBI1jJj4lOl3tbsuZ_ea983idY54gQZfXhHDMVkKcF3PF3SY_aEjBSZPeW/pub?start=false&amp;loop=false&amp;delayms=3000" target="_blank" rel="noreferrer">Slides</a>]</td>
+                <td>[<a href="https://www.anthropic.com/research/small-samples-poison" target="_blank" rel="noreferrer">A small number of samples can poison LLMs of any size</a>]</td>
+              </tr>
+              <tr>
+                <td>Class 19</td>
+                <td>TBD</td>
+                <td>Basics of Causal Techniques<br />[<a href="https://docs.google.com/presentation/d/1Ad8CfOaYzPL25OH2he8LghqSz7T11HNB/edit?usp=sharing&amp;ouid=116828530810030219548&amp;rtpof=true&amp;sd=true" target="_blank" rel="noreferrer">Slides</a>]</td>
+                <td rowspan="4" colspan="2" class="module-cell">
+                  <p class="module-cell-title">Causal Inference Module</p>
+                  <p>
+                    These four classes teach how to use causal inference to interpret the
+                    security of a model. Every session includes in-class activities and
+                    quizzes. The code backdoor detection Kaggle competition runs alongside.
+                  </p>
+                  <a href="#kaggle-competition" class="module-cell-link">Competition &rarr;</a>
+                </td>
+              </tr>
+              <tr>
+                <td>Class 20</td>
+                <td>TBD</td>
+                <td>Causal Analysis for Interpreting AI Behaviour<br />[<a href="https://docs.google.com/presentation/d/17nH_BLu_tC5nQByRqqWB0Vm87_JEsb0g/edit?usp=sharing&amp;ouid=116828530810030219548&amp;rtpof=true&amp;sd=true" target="_blank" rel="noreferrer">Slides</a>]</td>
+              </tr>
+              <tr>
+                <td>Class 21</td>
+                <td>TBD</td>
+                <td>Lab 1: From Data to Correlation<br />[<a href="https://drive.google.com/file/d/1ltupNoFeKDmTqHaN5S24tAcSfZdqkC6i/view?usp=sharing" target="_blank" rel="noreferrer">Lab Materials</a>]</td>
+              </tr>
+              <tr>
+                <td>Class 22</td>
+                <td>TBD</td>
+                <td>Lab 2: From Graph to Causal Effect</td>
+              </tr>
+              <tr>
+                <td>Class 23</td>
+                <td>TBD</td>
+                <td>Guest Lecture</td>
+                <td>&mdash;</td>
+                <td>Guest speaker: Toufique Ahmed (IBM) (to be confirmed)<br />Talk: Reproduction Test Generation for SWE Issues: Methods and Challenges</td>
+              </tr>
+              <tr>
+                <td>Class 24</td>
+                <td>TBD</td>
+                <td>Final Group Project Presentations</td>
+                <td>[<a href="https://docs.google.com/presentation/d/1Vj2j2jxSxESm8QgmkFrwUZ1yG4sGNGex_miQeExcd_w/edit?usp=sharing" target="_blank" rel="noreferrer">Final Presentation Template</a>]</td>
+                <td>In-class final group project presentations</td>
+              </tr>
+              <tr>
+                <td>Class 25</td>
+                <td>TBD</td>
+                <td>Final Group Project Presentations</td>
+                <td>[<a href="https://docs.google.com/presentation/d/1Vj2j2jxSxESm8QgmkFrwUZ1yG4sGNGex_miQeExcd_w/edit?usp=sharing" target="_blank" rel="noreferrer">Final Presentation Template</a>]</td>
+                <td>In-class final group project presentations</td>
+              </tr>
+              <tr class="deadline-row">
+                <td>Deadline</td>
+                <td>TBD</td>
+                <td>Final Group Project Deliverables</td>
+                <td>&mdash;</td>
+                <td>Submit all final group project deliverables</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-          <details open>
-            <summary>Early Semester</summary>
-            <ul class="link-list">
-              <li>Course intro, SE foundations, and AI basics.</li>
-              <li>Research ideation activity and code embedding module.</li>
-              <li>Team formation and first take-home assignment deadlines.</li>
-            </ul>
-          </details>
-
-          <details>
-            <summary>Mid Semester</summary>
-            <ul class="link-list">
-              <li>Guest lectures on security, red teaming, and reliability.</li>
-              <li>Recent trends sessions and project proposal presentations.</li>
-              <li>Mid-term exam and competition release.</li>
-            </ul>
-          </details>
-
-          <details>
-            <summary>Late Semester</summary>
-            <ul class="link-list">
-              <li>Causal inference, industry talks, and project workdays.</li>
-              <li>Final Kaggle result + analysis report submission.</li>
-              <li>Group artifact submission and peer review.</li>
-            </ul>
-          </details>
-
+        <section id="assignments" class="reveal">
+          <h2 class="section-title">Assignments (Tentative)</h2>
+          <div class="table-wrap" role="region" aria-label="Assignments table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Assignment</th>
+                  <th>Due</th>
+                  <th>Materials</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <td>Data Quality Issues in Code Corpora</td>
+                <td>TBD</td>
+                <td>[<a href="https://drive.google.com/drive/folders/1AA3WLhAXk8pC3E3tAXBQtqB_nN5PZ_Wc?usp=sharing" target="_blank" rel="noreferrer">Assignment</a>]</td>
+                <td>[<a href="https://drive.google.com/file/d/1B_5JDdLBNjorDj0uDCAbdKYzqIjWVBIe/view?usp=sharing" target="_blank" rel="noreferrer">Notes</a>]</td>
+              </tr>
+              <tr>
+                <td>Code Representation Learning</td>
+                <td>TBD</td>
+                <td>[<a href="https://docs.google.com/document/d/1Sl7LLpLigN53LSiSeD1jUAeNxH0OGFY1/edit?usp=sharing&amp;ouid=100772203897969013988&amp;rtpof=true&amp;sd=true" target="_blank" rel="noreferrer">Assignment</a>]</td>
+                <td>[<a href="https://drive.google.com/file/d/1VCpU75riUUAm0Yir5ZgOkFXWsFbCEm97/view?usp=sharing" target="_blank" rel="noreferrer">Notes</a>]</td>
+              </tr>
+              <tr>
+                <td>Does Quantization Make Code LLMs Brittle?</td>
+                <td>TBD</td>
+                <td>[<a href="https://drive.google.com/file/d/1FRO6ckjag-PYBuhVyDtVWjgheGtaHz8v/view?usp=sharing" target="_blank" rel="noreferrer">Assignment</a>]</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <td>EVALOOP: Robustness of LLMs in Code Generation</td>
+                <td>TBD</td>
+                <td>[<a href="https://drive.google.com/drive/folders/125APCxCqaPrWixVi_d27NPCFRDXUrwox?usp=sharing" target="_blank" rel="noreferrer">Assignment</a>]</td>
+                <td>&mdash;</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
           <p class="schedule-note">
-            Full source schedule:
-            <a
-              href="https://github.com/gai4se/GAI4SE-Course/blob/2025fall/README.md#course-outline-tentative-may-be-updated-based-on-students-feedback-and-guest-instructors-availability"
-              target="_blank"
-              rel="noreferrer"
-              >GAI4SE-Course README</a
-            >
+            Assignments will be submitted through GradeScope. Detailed instructions
+            will be posted here as they are released.
           </p>
         </section>
 
