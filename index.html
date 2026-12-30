@@ -625,8 +625,8 @@
                 <td>Class 5</td>
                 <td>Jan 27</td>
                 <td>Tokenization and Its Impact on Code Models <span class="new-tag">New topic</span></td>
-                <td>&mdash;</td>
-                <td>Explore how tokenization changes code representations and sequence length.</td>
+                <td>[<a href="https://docs.google.com/presentation/d/10YVK-w3JHzQV55I-mXL8mbEZrH_Umfgnfa7X5tXdzJI/edit#slide=id.csc421_tokens_1">Class 5 slides</a>] [<a href="https://platform.openai.com/tokenizer">Tokenizer</a>]</td>
+                <td>Compare BPE, WordPiece and Unigram. Rewrite a coding prompt and <a href="#token-cost">estimate input and output costs</a> while preserving correctness.</td>
               </tr>
               <tr>
                 <td>Class 6</td>
@@ -833,6 +833,12 @@
                 <td>[<a href="https://drive.google.com/file/d/1VCpU75riUUAm0Yir5ZgOkFXWsFbCEm97/view?usp=sharing" target="_blank" rel="noreferrer">Notes</a>]</td>
               </tr>
               <tr>
+                <td>Mini-Lab D — What does correct code cost?</td>
+                <td>TBD</td>
+                <td>[<a href="https://docs.google.com/document/d/1F84Mo58SyiP92EoLDS_YF_tCA_6Gq1P8fUU37jXwCb4/edit#heading=h.nd5ybvnmfuir">Assignment</a>] [<a href="#token-cost">Calculator</a>]</td>
+                <td>Compare three prompts on three Python tasks. Report token counts, test results and cost per passing function.</td>
+              </tr>
+              <tr>
                 <td>Does Quantization Make Code LLMs Brittle?</td>
                 <td>TBD</td>
                 <td>[<a href="https://drive.google.com/file/d/1FRO6ckjag-PYBuhVyDtVWjgheGtaHz8v/view?usp=sharing" target="_blank" rel="noreferrer">Assignment</a>]</td>
@@ -850,6 +856,67 @@
           <p class="schedule-note">
             Assignments will be submitted as directed in Moodle (including Gradescope where applicable). Detailed instructions will be published before release.
           </p>
+          <details id="token-cost" style="scroll-margin-top:6rem">
+            <summary style="cursor:pointer"><strong>Class 5 calculator — Can a shorter prompt cost more?</strong></summary>
+            <p>Use whole token counts. The example uses hypothetical rates of $2 per million input tokens and $8 per million output tokens. It excludes caching and other fees.</p>
+            <p>Estimated cost in dollars = (2 × input tokens + 8 × output tokens) / 1,000,000.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Prompt</th><th>Input tokens</th><th>Output tokens</th><th>Input cost</th><th>Output cost</th><th>Total</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Baseline</th>
+                    <td><input type="number" aria-label="Baseline input tokens" min="0" max="1000000000" required value="600" style="width:7rem"></td>
+                    <td><input type="number" aria-label="Baseline output tokens" min="0" max="1000000000" required value="150" style="width:7rem"></td>
+                    <td></td><td></td><td></td></tr>
+                  <tr><th scope="row">Rewrite</th>
+                    <td><input type="number" aria-label="Rewrite input tokens" min="0" max="1000000000" required value="300" style="width:7rem"></td>
+                    <td><input type="number" aria-label="Rewrite output tokens" min="0" max="1000000000" required value="240" style="width:7rem"></td>
+                    <td></td><td></td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p role="status"></p>
+            <button type="button">Reset example</button>
+            <p>Try keeping the rewrite at 300 input tokens. How many output tokens make both calls cost the same? Check that both functions pass the same tests before choosing one.</p>
+          </details>
+          <script>
+            (() => {
+              const panel = document.getElementById('token-cost');
+              const usd = micro => '$' + (micro / 1e6).toFixed(6);
+              function calculate() {
+                const costs = Array.from(panel.querySelectorAll('tbody tr'), row => {
+                  const fields = Array.from(row.querySelectorAll('input'));
+                  const valid = fields.every(field => field.validity.valid);
+                  const input = fields[0].valueAsNumber * 2;
+                  const output = fields[1].valueAsNumber * 8;
+                  [input, output, input + output].forEach((v, i) => {
+                    row.cells[i + 3].textContent = valid ? usd(v) : '—';
+                  });
+                  return valid ? input + output : NaN;
+                });
+                const [a, b] = costs;
+                panel.querySelector('[role=status]').textContent = costs.some(Number.isNaN)
+                  ? 'Enter whole numbers between 0 and 1,000,000,000.'
+                  : a === b ? 'Both calls cost the same.'
+                  : 'The rewrite costs ' + usd(Math.abs(b - a)) + (b > a ? ' more' : ' less')
+                    + (a ? ' (' + (Math.abs(b - a) * 100 / a).toFixed(2) + '%)' : '') + ' per call.';
+              }
+              panel.addEventListener('input', calculate);
+              panel.querySelector('button').onclick = () => {
+                panel.querySelectorAll('input').forEach(field => field.value = field.defaultValue);
+                calculate();
+              };
+              function openCalculator() {
+                if (location.hash === '#token-cost') panel.open = true;
+              }
+              window.addEventListener('hashchange', openCalculator);
+              document.querySelectorAll('a[href="#token-cost"]').forEach(link => {
+                link.addEventListener('click', () => panel.open = true);
+              });
+              openCalculator();
+              calculate();
+            })();
+          </script>
         </section>
 
         <section id="group-project" class="reveal">
